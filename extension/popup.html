@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    body {
+      width: 300px;
+      margin: 0;
+      padding: 16px;
+      background: #0b1120;
+      color: #f8fafc;
+      font-family: "Inter", system-ui, sans-serif;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    h3 { margin: 0; font-size: 15px; color: #38bdf8; }
+    .pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.2);
+      color: #cbd5e1;
+    }
+    .pill.online { background: rgba(34, 197, 94, 0.18); color: #4ade80; }
+    .pill.offline { background: rgba(239, 68, 68, 0.18); color: #f87171; }
+    .card {
+      background: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+    }
+    .row { display: flex; justify-content: space-between; margin: 4px 0; }
+    label { display: block; font-size: 11px; color: #94a3b8; margin-bottom: 4px; }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+    button {
+      width: 100%;
+      padding: 7px;
+      border: none;
+      border-radius: 8px;
+      background: #38bdf8;
+      color: #0b1120;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    button:hover { background: #0ea5e9; }
+    .hint { font-size: 10px; color: #64748b; margin: 8px 0 0 0; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h3>PhishShield 2-Layer</h3>
+    <span id="status-pill" class="pill">Mengecek...</span>
+  </div>
+  <div class="card">
+    <div class="row"><span>Layer 1 (Naive Bayes)</span><strong id="l1-status">-</strong></div>
+    <div class="row"><span>Layer 2 (Gemini LLM)</span><strong id="l2-status">-</strong></div>
+    <div class="row"><span>Model</span><strong id="llm-model">-</strong></div>
+  </div>
+  <div class="card">
+    <label for="api-url">URL API Backend (Vercel / Lokal)</label>
+    <input id="api-url" type="text" placeholder="https://namaproyek.vercel.app" />
+    <button id="save-btn">Simpan &amp; Cek Koneksi</button>
+  </div>
+  <p class="hint">Otomatis memindai profil pengirim, subjek, isi email, dan tautan berbahaya.</p>
+  <script src="config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
